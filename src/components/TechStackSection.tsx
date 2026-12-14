@@ -8,7 +8,7 @@ export function TechStackSection() {
   const vi = locale === 'vi';
   return <section id="stack" className="capabilities section"><div className="wrap">
     <div className="section-heading" data-reveal><div><p className="eyebrow">02 / {vi ? 'CON NGƯỜI & CÔNG NGHỆ' : 'ABOUT & CAPABILITIES'}</p><h2>{vi ? 'Mình làm gì, và làm thế nào.' : 'The person behind the projects.'}</h2></div></div>
-    <div className="about-row" data-reveal><div className="about-identity"><span className="about-monogram" aria-hidden="true">TK<span>.</span></span><div><h3 translate="no">Thanh Kha</h3><p>{t(PROFILE.university, locale)}</p><p>{t(PROFILE.location, locale)}</p></div></div>
+    <div className="about-row" data-reveal><div className="about-identity"><img className="about-logo" src="/logo-tk.webp" width="76" height="76" alt="" loading="lazy" draggable={false} /><div><h3 translate="no">Thanh Kha</h3><p>{t(PROFILE.university, locale)}</p><p>{t(PROFILE.location, locale)}</p></div></div>
       <div className="about-copy"><p>{vi ? 'Mình thích làm chủ toàn bộ quá trình: từ mô hình dữ liệu, API đến những chi tiết nhỏ trên giao diện. Các dự án cá nhân là nơi mình luyện cách thiết kế, kiểm thử và đưa phần mềm lên môi trường thật.' : 'I like owning the whole process, from the data model and API to the details of an interface. Personal projects are where I practise designing, testing, and deploying software.'}</p><a className="text-link" href="#contact">{vi ? 'Tìm cơ hội Intern / Fresher Full-stack' : 'Looking for Full-stack Intern / Fresher opportunities'}<ArrowUpRight aria-hidden="true" size={16} /></a></div>
     </div>
     <div className="skill-grid">{TECH_GROUPS.map((group, i) => {

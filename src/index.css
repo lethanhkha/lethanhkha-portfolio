@@ -442,3 +442,5 @@ dialog::backdrop { background: #010306cc; backdrop-filter: blur(6px); }
 .project-arc[data-project="tideway"] .arc-light-tideway,
 .project-arc[data-project="daybreak"] .arc-light-daybreak { opacity:1; }
 @media(prefers-reduced-motion:reduce) { .arc-light { transition:none; } }
+.brand-mark.brand-image { width:44px; height:44px; object-fit:contain; border:0; border-radius:7px; background:transparent; flex-shrink:0; }
+.about-logo { width:76px; height:76px; object-fit:contain; border-radius:10px; flex-shrink:0; }

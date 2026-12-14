@@ -38,7 +38,7 @@ export function Navbar() {
   return <>
     <header className="site-header"><div className="wrap header-inner">
       <a className="brand" href="#hero" aria-label={`TK. ${PROFILE.name} — ${locale === 'vi' ? 'Về đầu trang' : 'Back to top'}`}>
-        <span className="brand-mark" translate="no">TK<span aria-hidden="true">.</span></span><span className="brand-name" translate="no">Thanh Kha</span>
+        <img className="brand-mark brand-image" src="/logo-tk.webp" width="44" height="44" alt="" draggable={false} /><span className="brand-name" translate="no">Thanh Kha</span>
       </a>
       <nav className="desktop-nav" aria-label={locale === 'vi' ? 'Điều hướng chính' : 'Main navigation'}>
         {links.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
