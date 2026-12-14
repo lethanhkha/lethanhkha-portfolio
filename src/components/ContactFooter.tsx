@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, ArrowUp } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { PROFILE, t } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -25,7 +25,7 @@ export function ContactFooter() {
         <p className="copy-status" role="status" aria-live="polite">{status === 'failed' ? (vi ? 'Chưa sao chép được. Bạn có thể chọn địa chỉ email hoặc dùng nút Gửi email.' : 'Copy unavailable. Select the email address or use Send an email.') : status === 'copied' ? (vi ? 'Địa chỉ email đã được sao chép.' : 'Email address copied to clipboard.') : ''}</p>
       </div>
     </div>
-    <div className="footer-links" data-reveal><div>{PROFILE.socials.map((social) => <a className="text-link" href={social.href} key={social.label} target="_blank" rel="noreferrer" translate="no">{social.label}<ArrowUpRight aria-hidden="true" size={16} /><span className="sr-only">{vi ? ' (tab mới)' : ' (new tab)'}</span></a>)}</div><a className="text-link" href="#hero">{vi ? 'Về đầu trang' : 'Back to top'}<ArrowUp aria-hidden="true" size={16} /></a></div>
+    <div className="footer-links" data-reveal><div>{PROFILE.socials.map((social) => <a className="text-link" href={social.href} key={social.label} target="_blank" rel="noreferrer" translate="no">{social.label}<ArrowUpRight aria-hidden="true" size={16} /><span className="sr-only">{vi ? ' (tab mới)' : ' (new tab)'}</span></a>)}</div></div>
     <div className="footer-bottom mono"><p>© {new Date().getFullYear()} Thanh Kha</p><p>{t(PROFILE.location, locale)} <span aria-hidden="true">·</span> UTC+7</p><p>{vi ? 'Thiết kế & lập trình bởi Thanh Kha.' : 'Designed & built by Thanh Kha.'}</p></div>
   </div></footer>;
 }

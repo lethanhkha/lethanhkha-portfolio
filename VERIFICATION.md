@@ -2,6 +2,13 @@ GATE: OPEN 48 (rounds used up)
 
 # Portfolio verification — December 12, 2026
 
+## Follow-up: theme, card stacks, and floating top action
+
+- Added a labeled sun/moon toggle in the header, a light palette covering page surfaces, controls, cards and dialogs, and persisted `portfolio-theme` preference. A small initial head script applies the stored choice before rendering; blocked storage preserves a working in-memory toggle. The established dark theme remains the default.
+- Every project card now lists all six technologies. Unfinished projects explicitly label these as a planned stack. Card/stage sizing accommodates the extra rows down to 320px.
+- Replaced the footer-only top link with a fixed, labeled top button that appears after scrolling. It respects reduced motion and restores keyboard focus to main content.
+- Production build/TypeScript passed. `node scripts/test-theme-navigation.mjs` passed at 1440/390/320px in light/dark: persistence on reload, full card stacks without clipping, axe WCAG A/AA checks on page and dialog, floating top action, no horizontal overflow, and blocked localStorage. Screenshots in `.cache/theme-review/` were visually reviewed.
+
 ## Follow-up: project ambient lighting
 
 The carousel crossfades between three fixed, decorative light layers when the selected project changes: jade for Oruva, blue for Tideway, and warm gold for Daybreak. Only opacity transitions; there is no continuous animation, new render loop, or gradient repaint on pointer movement. Layers ignore pointer events, and reduced motion switches immediately.

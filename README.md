@@ -31,6 +31,7 @@ The production output is `dist/`. No backend, credentials, or external model ser
 - The quick picker centers any of the three projects through the shortest route and marks the current selection.
 - Clicking a centered project card animates its cover into the native project dialog; closing animates the same cover back to its source. Escape, backdrop click, and the close button share this behavior. The animation cancels cleanly on close, resize, or reduced-motion changes; direct links and text buttons open the regular dialog.
 - Mobile/tablet, reduced motion, blocked chunks, and unavailable/lost WebGL use the matching static WebP. A local vector illustration backs up the poster if the image cannot load. No content depends on 3D loading.
+- The header sun/moon toggle switches light/dark and remembers the choice. All project cards list their full stack, with planned labels for unfinished apps. A floating Back to top control appears after scrolling.
 - English is the initial language; the saved EN/VI choice is retained. Blocked localStorage falls back to in-memory language state.
 - Fonts are self-hosted. Canonical URL, Open Graph/Twitter image, robots.txt, and sitemap target `https://portfolio.lethanhkha.id.vn/`.
 

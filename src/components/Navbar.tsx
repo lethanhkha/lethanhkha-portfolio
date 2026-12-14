@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PROFILE } from '../data/portfolio';
 import { useDialog } from '../hooks/useDialog';
 
 export function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   const { locale, setLocale } = useLanguage();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('hero');
@@ -44,6 +46,9 @@ export function Navbar() {
         {links.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
       </nav>
       <div className="header-controls">{languageControls}
+        <button type="button" className="icon-button theme-toggle" onClick={toggleTheme} aria-label={locale === 'vi' ? `Chuyển sang giao diện ${theme === 'dark' ? 'sáng' : 'tối'}` : `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+        </button>
         <button className="icon-button menu-toggle" type="button" onClick={() => setOpen(true)} aria-expanded={open}
           aria-controls="mobile-navigation" aria-label={locale === 'vi' ? 'Mở menu' : 'Open menu'}><Menu aria-hidden="true" size={20} /></button>
       </div>

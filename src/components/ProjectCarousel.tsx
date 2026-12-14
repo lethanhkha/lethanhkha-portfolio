@@ -123,6 +123,7 @@ export function ProjectCarousel({ onSelect }: { onSelect: (project: ProjectItem,
           <span className="sr-only">{vi ? (distance === 0 ? 'Xem sơ lược' : 'Chọn dự án') : (distance === 0 ? 'Project overview' : 'Select project')} — </span><div className={`arc-cover arc-cover-${item.id}`}>
             <ProjectCoverVisual project={item} />
             <div className="arc-card-caption"><span translate="no">{item.name}</span><span>{t(item.statusLabel, locale)}</span></div>
+            <div className="arc-card-stack"><span className="arc-stack-label">{item.status === 'planned' ? (vi ? 'Stack dự kiến' : 'Planned stack') : 'Tech stack'}</span><ul>{item.stack.map(tech => <li key={tech} translate="no">{tech}</li>)}</ul></div>
           </div>
         </button>;
       })}

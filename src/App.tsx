@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { ContactFooter } from './components/ContactFooter';
+import { BackToTop } from './components/BackToTop';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { PROJECTS, type ProjectItem } from './data/portfolio';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -52,6 +53,7 @@ function PortfolioShell() {
       <TechStackSection />
     </main>
     <ContactFooter />
+    <BackToTop />
     <ProjectDrawer project={selectedProject} onClose={closeProject} previewOrigin={previewOriginRef.current} />
   </>;
 }
