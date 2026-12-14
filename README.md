@@ -15,7 +15,7 @@ npm run build
 npm run preview
 ```
 
-The production output is `dist/`. No backend, credentials, or external model service is required. This change does not deploy the site.
+The production output is `dist/`. No backend, credentials, or external model service is required. Production deployment is documented in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Content and behavior
 
@@ -32,7 +32,7 @@ The production output is `dist/`. No backend, credentials, or external model ser
 - Clicking a centered project card animates its cover into the native project dialog; closing animates the same cover back to its source. Escape, backdrop click, and the close button share this behavior. The animation cancels cleanly on close, resize, or reduced-motion changes; direct links and text buttons open the regular dialog.
 - Mobile/tablet, reduced motion, blocked chunks, and unavailable/lost WebGL use the matching static WebP. A local vector illustration backs up the poster if the image cannot load. No content depends on 3D loading.
 - English is the initial language; the saved EN/VI choice is retained. Blocked localStorage falls back to in-memory language state.
-- Fonts are self-hosted. Canonical URL, Open Graph/Twitter image, robots.txt, and sitemap target `https://lethanhkha.id.vn/`.
+- Fonts are self-hosted. Canonical URL, Open Graph/Twitter image, robots.txt, and sitemap target `https://portfolio.lethanhkha.id.vn/`.
 
 ## Asset provenance
 
