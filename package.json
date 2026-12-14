@@ -1,0 +1,40 @@
+{
+  "name": "thanhkha-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:browser": "node scripts/test-portfolio.mjs",
+    "test:performance": "node scripts/performance.mjs",
+    "test:interactions": "node scripts/test-interactive-case-studies.mjs",
+    "assets:share": "node scripts/generate-share.mjs",
+    "assets:poster": "node scripts/test-portfolio.mjs --generate-poster --interactions-only",
+    "assets:projects": "node scripts/capture-projects.mjs",
+    "test:arc": "node scripts/test-project-arc.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lighthouse": "^13.8.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
