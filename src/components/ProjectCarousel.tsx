@@ -88,7 +88,7 @@ export function ProjectCarousel({ onSelect }: { onSelect: (project: ProjectItem,
     move(Math.round(motion.current.target + momentum));
   };
   return <div className="project-arc" data-reveal data-project={project.id}>
-    <div className="arc-topline mono"><span>{vi ? 'Kéo để khám phá' : 'Drag to explore'}</span><span>Oruva / Tideway / Daybreak</span></div>
+    <div className="arc-topline mono"><span>{vi ? 'Kéo để khám phá' : 'Drag to explore'}</span><span>{PROJECTS.map((item) => item.name).join(' / ')}</span></div>
     <div className="arc-stage" ref={host} role="group" aria-label={vi ? 'Dự án xoay vòng' : 'Project carousel'}
       onDragStart={(event) => event.preventDefault()}
       onKeyDown={(event) => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(Math.round(motion.current.target) + (event.key === 'ArrowRight' ? 1 : -1)); } }}
@@ -112,9 +112,7 @@ export function ProjectCarousel({ onSelect }: { onSelect: (project: ProjectItem,
           move(gesture.start + delta / Math.min(320, motion.current.width * .65), false);
         }
       }} onPointerUp={(event) => { if (event.pointerId === drag.current?.pointerId) release(); }} onPointerCancel={() => release(true)} onLostPointerCapture={() => release(true)} onPointerLeave={() => { if (drag.current && !drag.current.moved) drag.current = null; }}>
-      <div className="arc-light arc-light-oruva" aria-hidden="true" />
-      <div className="arc-light arc-light-tideway" aria-hidden="true" />
-      <div className="arc-light arc-light-daybreak" aria-hidden="true" />
+      {PROJECTS.map((item) => <div key={item.id} className={`arc-light arc-light-${item.id}`} aria-hidden="true" />)}
       {Array.from({ length: count }, (_, index) => {
         const item = PROJECTS[index % PROJECTS.length];
         const distance = wrap(index - selected + count / 2, count) - count / 2;
@@ -135,7 +133,7 @@ export function ProjectCarousel({ onSelect }: { onSelect: (project: ProjectItem,
       move(current + delta);
     }}><span className="mono">{item.index}</span>{item.name}</button>)}</nav>
     <div className="arc-details">
-      <div className="arc-navigation"><div className="arc-arrows"><button type="button" className="icon-button" aria-label={vi ? 'Dự án trước' : 'Previous project'} onClick={() => move(Math.round(motion.current.target) - 1)}><ArrowLeft aria-hidden="true" /></button><button type="button" className="icon-button" aria-label={vi ? 'Dự án sau' : 'Next project'} onClick={() => move(Math.round(motion.current.target) + 1)}><ArrowRight aria-hidden="true" /></button></div><span className="mono" aria-live="polite">{project.index} / 03 · {project.name}</span></div>
+      <div className="arc-navigation"><div className="arc-arrows"><button type="button" className="icon-button" aria-label={vi ? 'Dự án trước' : 'Previous project'} onClick={() => move(Math.round(motion.current.target) - 1)}><ArrowLeft aria-hidden="true" /></button><button type="button" className="icon-button" aria-label={vi ? 'Dự án sau' : 'Next project'} onClick={() => move(Math.round(motion.current.target) + 1)}><ArrowRight aria-hidden="true" /></button></div><span className="mono" aria-live="polite">{project.index} / {String(PROJECTS.length).padStart(2, '0')} · {project.name}</span></div>
       <article className="arc-project-copy"><div className="project-index mono"><span className="project-status" data-state={project.status}><span className="status-dot" />{t(project.statusLabel, locale)}</span></div><h3 translate="no">{project.name}</h3><p className="project-category">{t(project.category, locale)}</p><p className="project-description">{t(project.tagline, locale)}</p><ProjectLinks project={project} onSelect={open} /></article>
     </div>
   </div>;

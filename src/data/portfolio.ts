@@ -5,7 +5,7 @@ export interface LocalizedText {
   vi: string;
 }
 
-export type ProjectId = 'oruva' | 'tideway' | 'daybreak';
+export type ProjectId = 'oruva' | 'solva' | 'grada' | 'tideway' | 'daybreak';
 
 export interface ProjectItem {
   id: ProjectId;

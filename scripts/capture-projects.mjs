@@ -8,7 +8,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const results = [];
 try {
   // Planned projects are deliberately not queried as if a live app already existed.
-  for (const name of ['oruva']) {
+  for (const name of ['oruva', 'solva', 'grada']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     try {
       const response = await page.goto(`https://${name}.lethanhkha.id.vn`, { waitUntil: 'networkidle', timeout: 25000 });

@@ -11,7 +11,7 @@ try {
   const page=await context.newPage(); page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
   await page.locator('.project-arc').scrollIntoViewIfNeeded(); await page.waitForTimeout(750);
-  for(const name of ['Daybreak','Tideway','Oruva']) {
+  for(const name of ['Daybreak','Tideway','Grada','Solva','Oruva']) {
    await page.locator('.arc-picker').getByRole('button',{name:new RegExp(name)}).click();
    await expect(page.locator('.arc-project-copy h3')).toHaveText(name);
    await expect(page.locator('.arc-picker button[aria-current="true"]')).toContainText(name);

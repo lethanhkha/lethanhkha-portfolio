@@ -31,7 +31,63 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#2DD4BF',
   },
   {
-    id: 'tideway', index: '02', name: 'Tideway', year: '2026', status: 'planned',
+    id: 'solva', index: '02', name: 'Solva', year: '2026', status: 'finishing',
+    statusLabel: { en: 'NEARING COMPLETION', vi: 'ĐANG HOÀN THIỆN' },
+    role: { en: 'Full-stack Developer', vi: 'Lập trình viên Full-stack' },
+    category: { en: 'Minimalist Task & Project Manager', vi: 'Quản lý Công việc & Dự án Cá nhân' },
+    tagline: {
+      en: 'A minimalist task and project workspace with keyboard-first Quick Add, AI note splitting, and calm focus views. Currently being finalized.',
+      vi: 'Ứng dụng quản lý công việc và dự án tối giản với Quick Add, tách ghi chú AI và các góc nhìn tập trung. Hiện đang hoàn thiện.',
+    },
+    summary: {
+      en: 'Solva organizes personal tasks and projects across Inbox, Today, Upcoming, and Completed views. It pairs keyboard-first workflows (Quick Add, Command Palette, P1-P4 priorities, drag-and-drop) with Vietnamese AI note-to-task splitting and optimistic UI with 5-second undo.',
+      vi: 'Solva sắp xếp công việc và dự án cá nhân qua 4 góc nhìn Inbox, Hôm nay, Sắp tới và Đã hoàn thành. Ứng dụng kết hợp thao tác bàn phím (Quick Add, Command Palette, ưu tiên P1-P4, kéo-thả) với tách ghi chú tiếng Việt bằng AI và Optimistic UI kèm hoàn tác 5 giây.',
+    },
+    highlights: {
+      en: ['Four smart views (Inbox, Today, Upcoming, Completed) and sectioned projects with progress bars.', 'Keyboard-first Quick Add, AI note-to-tasks splitting, Command Palette, P1-P4 priorities, and drag-and-drop.', 'HttpOnly session cookie auth, strict per-user isolation, and optimistic UI with 5-second undo.'],
+      vi: ['4 góc nhìn thông minh (Inbox, Hôm nay, Sắp tới, Đã hoàn thành) và dự án chia phân mục kèm thanh tiến độ.', 'Quick Add theo ngữ cảnh, tách ghi chú AI, Command Palette, lọc ưu tiên P1-P4 và kéo-thả sắp xếp.', 'Xác thực Session Cookie HttpOnly, cô lập dữ liệu theo người dùng và Optimistic UI hoàn tác 5 giây.'],
+    },
+    architectureNote: {
+      en: 'A TypeScript monorepo (@solva/shared, @solva/server, @solva/client) using React 19, TanStack Query, Hono, Zod, PostgreSQL with Drizzle ORM, and Alpine Docker CI/CD.',
+      vi: 'Monorepo TypeScript (@solva/shared, @solva/server, @solva/client) gồm React 19, TanStack Query, Hono, Zod, PostgreSQL với Drizzle ORM và CI/CD Docker Alpine.',
+    },
+    stack: ['React 19', 'TypeScript', 'Hono', 'PostgreSQL', 'Drizzle ORM', 'TanStack Query'],
+    liveUrl: 'https://solva.lethanhkha.id.vn',
+    githubUrl: 'https://github.com/lethanhkha/solva',
+    screenshots: [{ src: '/projects/solva.webp', srcSet: '/projects/solva-640.webp 640w, /projects/solva.webp 1280w', alt: { en: 'Solva public sign-in page and minimalist task workspace overview', vi: 'Trang đăng nhập công khai Solva và giới thiệu không gian quản lý công việc' } }],
+    previewLabels: ['REACT 19', 'HONO API', 'POSTGRESQL'],
+    accentHex: '#3B82F6',
+  },
+  {
+    id: 'grada', index: '03', name: 'Grada', year: '2026', status: 'finishing',
+    statusLabel: { en: 'NEARING COMPLETION', vi: 'ĐANG HOÀN THIỆN' },
+    role: { en: 'Full-stack Developer', vi: 'Lập trình viên Full-stack' },
+    category: { en: 'Online Exam & Practice Platform', vi: 'Nền tảng Luyện tập & Thi Trực tuyến' },
+    tagline: {
+      en: 'An editorial-paper online exam and practice platform with an OMR exam room, red-pen essay grading, and immutable exam revisions. Currently being finalized.',
+      vi: 'Nền tảng luyện tập và thi trực tuyến phong cách giấy thi học thuật với phòng thi OMR, chấm tự luận bút đỏ và phiên bản đề bất biến. Hiện đang hoàn thiện.',
+    },
+    summary: {
+      en: 'Grada supports teachers, students, and admins in an editorial-paper exam workflow. Teachers manage classes, 4-type KaTeX question banks, immutable ExamRevisions, red-pen essay grading, and CSV exports; students take exams in a focused OMR room with server timing and autosave.',
+      vi: 'Grada hỗ trợ trọn luồng cho giảng viên, học sinh và quản trị viên. Giảng viên quản lý lớp, ngân hàng câu hỏi 4 loại có KaTeX, đề thi ExamRevision bất biến, chấm tự luận bút đỏ và xuất CSV; học sinh làm bài trong phòng thi OMR có đồng hồ server và tự lưu.',
+    },
+    highlights: {
+      en: ['Teacher workspace with class invite codes, 4-type KaTeX question bank, immutable ExamRevision, red-pen essay grading, and CSV export.', 'Student OMR exam room with server timer, 30s and per-question autosave, localStorage fallback, and automatic objective grading.', 'Better Auth with email/Google OAuth, Redis rate limiting, and an admin console with AuditLog.'],
+      vi: ['Không gian giảng viên với mã mời lớp, ngân hàng câu hỏi 4 loại hỗ trợ KaTeX, ExamRevision bất biến, chấm tự luận bút đỏ và xuất CSV.', 'Phòng thi OMR cho học sinh với đồng hồ server, tự lưu mỗi 30 giây/khi đổi câu, lưu tạm localStorage và tự chấm trắc nghiệm.', 'Xác thực Better Auth (email & Google OAuth), giới hạn tần suất bằng Redis và trang quản trị AuditLog.'],
+    },
+    architectureNote: {
+      en: 'Built with Next.js 15 App Router (standalone) and TypeScript, backed by PostgreSQL with Prisma ORM, Redis, Better Auth, Resend, and Docker.',
+      vi: 'Xây dựng bằng Next.js 15 App Router (standalone) và TypeScript, kết hợp PostgreSQL với Prisma ORM, Redis, Better Auth, Resend và Docker.',
+    },
+    stack: ['Next.js 15', 'TypeScript', 'PostgreSQL', 'Prisma ORM', 'Redis', 'Better Auth'],
+    liveUrl: 'https://grada.lethanhkha.id.vn',
+    githubUrl: 'https://github.com/lethanhkha/grava',
+    screenshots: [{ src: '/projects/grada.webp', srcSet: '/projects/grada-640.webp 640w, /projects/grada.webp 1280w', alt: { en: 'Grada public sign-in page and editorial online exam platform overview', vi: 'Trang đăng nhập công khai Grada và giới thiệu nền tảng thi trực tuyến' } }],
+    previewLabels: ['NEXT.JS 15', 'PRISMA ORM', 'POSTGRESQL'],
+    accentHex: '#2A9D8F',
+  },
+  {
+    id: 'tideway', index: '04', name: 'Tideway', year: '2026', status: 'planned',
     statusLabel: { en: 'IN PLANNING', vi: 'ĐANG LÊN KẾ HOẠCH' },
     role: { en: 'Full-stack Developer', vi: 'Lập trình viên Full-stack' },
     category: { en: 'Personal Finance & Multi-Wallet App', vi: 'Quản lý Tài chính Cá nhân & Đa ví' },
@@ -56,7 +112,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#22D3EE',
   },
   {
-    id: 'daybreak', index: '03', name: 'Daybreak', year: '2026', status: 'planned',
+    id: 'daybreak', index: '05', name: 'Daybreak', year: '2026', status: 'planned',
     statusLabel: { en: 'IN PLANNING', vi: 'ĐANG LÊN KẾ HOẠCH' },
     role: { en: 'Full-stack Developer', vi: 'Lập trình viên Full-stack' },
     category: { en: 'Time-blocking & Personal Planning', vi: 'Time-blocking & Lập kế hoạch Cá nhân' },

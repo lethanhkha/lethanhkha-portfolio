@@ -25,16 +25,20 @@ try {
    console.log(`PASS ${width}/${locale} accessibility and overflow`);
   }
   await page.locator('.arc-card[data-slot="1"]').click();
-  await expect(page.locator('.arc-project-copy h3')).toHaveText('Tideway');
+  await expect(page.locator('.arc-project-copy h3')).toHaveText('Solva');
   await page.waitForTimeout(700);
-  await page.locator('.arc-card[data-slot="1"]').click();
+  await page.locator('.arc-picker').getByRole('button',{name:/Tideway/}).click();
+  await page.waitForTimeout(700);
+  await expect(page.locator('.arc-project-copy h3')).toHaveText('Tideway');
+  const tidewayCard=page.locator('.arc-card[data-slot="3"]');
+  await tidewayCard.click();
   const dialog=page.getByRole('dialog',{name:'Tideway',exact:true});
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('link')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
-  await expect(page.locator('.arc-card[data-slot="1"]')).toBeFocused();
-  await page.getByRole('button',{name:'Dự án sau',exact:true}).click({clickCount:3,delay:100});
+  await expect(tidewayCard).toBeFocused();
+  await page.getByRole('button',{name:'Dự án sau',exact:true}).click({clickCount:5,delay:100});
   await page.waitForTimeout(700);
   await expect(page.locator('.arc-project-copy h3')).toHaveText('Tideway');
   const box=await page.locator('.arc-stage').boundingBox();

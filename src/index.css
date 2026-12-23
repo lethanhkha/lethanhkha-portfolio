@@ -416,6 +416,13 @@ dialog::backdrop { background: #010306cc; backdrop-filter: blur(6px); }
 .cover-oruva .cover-art span { position:absolute; width:52%; aspect-ratio:1; border:1px solid #78d8b64d; border-radius:50%; right:-5%; top:-5%; }
 .cover-oruva .cover-art span:nth-child(2) { width:70%; right:-14%; top:-19%; }
 .cover-oruva .cover-art span:nth-child(3) { width:88%; right:-23%; top:-33%; }
+.cover-solva { background:linear-gradient(145deg,#0f172a,#172554 55%,#0b1120); }
+.cover-solva .cover-art span { position:absolute; width:44%; aspect-ratio:1; border:1px solid #60a5fa4d; border-radius:18%; right:-3%; top:8%; transform:rotate(12deg); }
+.cover-solva .cover-art span:nth-child(2) { width:60%; right:-13%; top:-10%; border-color:#93c5fd33; transform:rotate(24deg); }
+.cover-solva .cover-art span:nth-child(3) { width:32%; right:10%; top:36%; border-color:#3b82f666; transform:rotate(-8deg); }
+.cover-grada { background:linear-gradient(155deg,#0c2829,#143d3e 58%,#091f20); }
+.cover-grada .cover-art { background:repeating-linear-gradient(180deg,transparent 0 31px,#eadfc63b 32px 33px); }
+.cover-grada .cover-art::before { content:''; position:absolute; top:0; bottom:0; left:14%; width:2px; background:#b9382c99; }
 .cover-art img { position:absolute; width:13%; height:auto; right:13%; top:25%; border-radius:24%; box-shadow:0 12px 30px #0003; }
 .cover-tideway { background:linear-gradient(140deg,#0b2a3d,#143c51 55%,#081d2a); }
 .cover-tideway .cover-art span { position:absolute; width:140%; height:100%; border:1px solid #62c9df50; border-radius:50%; left:-20%; top:-35%; transform:rotate(-18deg); }
@@ -436,9 +443,13 @@ dialog::backdrop { background: #010306cc; backdrop-filter: blur(6px); }
 /* Fixed light textures crossfade on selection; dragging never repaints gradients. */
 .arc-light { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .7s cubic-bezier(.22,1,.36,1); }
 .arc-light-oruva { background:radial-gradient(ellipse at 50% 46%,#2dd4a329,transparent 70%),radial-gradient(ellipse 42% 10% at 50% 88%,#2dd4a31c,transparent); }
+.arc-light-solva { background:radial-gradient(ellipse at 50% 46%,#3b82f62e,transparent 70%),radial-gradient(ellipse 42% 10% at 50% 88%,#3b82f61f,transparent); }
+.arc-light-grada { background:radial-gradient(ellipse at 50% 46%,#2a9d8f2e,transparent 70%),radial-gradient(ellipse 42% 10% at 50% 88%,#2a9d8f1f,transparent); }
 .arc-light-tideway { background:radial-gradient(ellipse at 50% 46%,#38bdf82b,transparent 70%),radial-gradient(ellipse 42% 10% at 50% 88%,#38bdf81c,transparent); }
 .arc-light-daybreak { background:radial-gradient(ellipse at 50% 46%,#efbb7926,transparent 70%),radial-gradient(ellipse 42% 10% at 50% 88%,#efbb791c,transparent); }
 .project-arc[data-project="oruva"] .arc-light-oruva,
+.project-arc[data-project="solva"] .arc-light-solva,
+.project-arc[data-project="grada"] .arc-light-grada,
 .project-arc[data-project="tideway"] .arc-light-tideway,
 .project-arc[data-project="daybreak"] .arc-light-daybreak { opacity:1; }
 @media(prefers-reduced-motion:reduce) { .arc-light { transition:none; } }

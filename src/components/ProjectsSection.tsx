@@ -18,7 +18,7 @@ export function ProjectsSection({ onSelectProject }: { onSelectProject: (project
   const vi = locale === 'vi';
   return <section id="projects" className="projects section"><div className="wrap">
     <div className="section-heading" data-reveal><div><p className="eyebrow">01 / {vi ? 'DỰ ÁN' : 'SELECTED WORK'}</p><h2>{vi ? 'Dự án nổi bật.' : 'Selected projects.'}</h2></div>
-      <p>{vi ? 'Ba dự án về thói quen, tài chính và lập kế hoạch cá nhân. Oruva đang hoàn thiện; Tideway và Daybreak đang ở giai đoạn chuẩn bị.' : 'Three projects around habits, personal finance, and daily planning. Oruva is nearing completion; Tideway and Daybreak are being planned.'}</p>
+      <p>{vi ? 'Năm dự án về thói quen, quản lý công việc, thi trực tuyến, tài chính và lập kế hoạch cá nhân. Oruva, Solva và Grada đang hoàn thiện; Tideway và Daybreak đang ở giai đoạn lên kế hoạch.' : 'Five projects around habits, task management, online exams, personal finance, and daily planning. Oruva, Solva, and Grada are nearing completion; Tideway and Daybreak are being planned.'}</p>
     </div>
     <ProjectCarousel onSelect={onSelectProject} />
     <p className="up-next" data-reveal><span className="mono">{vi ? 'TIẾN ĐỘ' : 'IN PROGRESS'}</span><span>{vi ? 'Hình ảnh, bản chạy và case study chi tiết sẽ tiếp tục cập nhật khi các dự án hoàn thiện.' : 'Product screenshots, demos, and detailed case studies will be added as the projects become ready.'}</span></p>

@@ -15,7 +15,7 @@ try {
    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
    await page.reload({waitUntil:'networkidle'});
    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
-   for(const name of ['Oruva','Tideway','Daybreak']) {
+   for(const name of ['Oruva','Solva','Grada','Tideway','Daybreak']) {
     await page.locator('.arc-picker').getByRole('button',{name:new RegExp(name)}).click();
     const card=page.locator('.arc-card[aria-hidden="false"]').filter({has:page.locator(`.cover-${name.toLowerCase()}`)});
     await expect(card.locator('.arc-card-stack li')).toHaveCount(6);
